@@ -20,4 +20,19 @@ db.serialize(() => {
   )`);
 });
 
+// Create caregivers table
+db.run(`CREATE TABLE IF NOT EXISTS caregivers (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    email TEXT UNIQUE NOT NULL,
+    password TEXT NOT NULL,
+    category TEXT,
+    availability TEXT,
+    shift TEXT,
+    gender TEXT,
+    address_region TEXT,
+    address_city TEXT
+  )`);
+  
+
 module.exports = db;

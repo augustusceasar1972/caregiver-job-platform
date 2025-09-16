@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Caregiver Registration</title>
+</head>
+<body>
+  <h1>Register as Caregiver</h1>
+
+  <form id="caregiverForm">
+    <input type="text" id="name" placeholder="Full Name" required><br>
+    <input type="email" id="email" placeholder="Email" required><br>
+    <input type="password" id="password" placeholder="Password" required><br>
+
+    <label>Category:</label>
+    <select id="category">
+      <option value="Licensed Nurse">Licensed Nurse</option>
+      <option value="NC II Holder">National Certificate II Holder</option>
+      <option value="Child Care">Child Care</option>
+      <option value="Elderly Care">Elderly Care</option>
+      <option value="Disability Support">Disability Support</option>
+    </select><br>
+
+    <label>Availability:</label>
+    <select id="availability">
+      <option value="Full-time">Full-time</option>
+      <option value="Reliever">Reliever</option>
+      <option value="On-Call">On-Call</option>
+    </select><br>
+
+    <label>Shift:</label>
+    <select id="shift">
+      <option value="Weekdays Only">Weekdays Only</option>
+      <option value="Weekends Only">Weekends Only</option>
+      <option value="Day Shift">Day Shift</option>
+      <option value="Night Shift">Night Shift</option>
+      <option value="Anytime">Anytime</option>
+    </select><br>
+
+    <label>Gender:</label>
+    <select id="gender">
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+      <option value="Other">Other</option>
+    </select><br>
+
+    <label>Region:</label>
+    <select id="region" onchange="loadCities()">
+      <option value="">Select Region</option>
+      <option value="NCR">NCR</option>
+      <option value="Region IV-A">Region IV-A</option>
+    </select><br>
+
+    <label>City:</label>
+    <select id="city">
+      <option value="">Select City</option>
+    </select><br>
+
+    <button type="submit">Register</button>
+  </form>
+
+  <script>
+    const citiesByRegion = {
+      "NCR": ["Manila", "Quezon City", "Makati"],
+      "Region IV-A": ["Cavite", "Laguna", "Batangas"]
+    };
+
+    function loadCities() {
+      const region = document.getElementById('region').value;
+      const cityDropdown = document.getElementById('city');
+      cityDropdown.innerHTML = '<option value="">Select City</option>';
+      if (region && citiesByRegion[region]) {
+        citiesByRegion[region].forEach(city => {
+          const opt = document.createElement('option');
+          opt.value = city;
+          opt.textContent = city;
+          cityDropdown.appendChild(opt);
+        });
+      }
+    }
+
+    document.getElementById('caregiverForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value,
+        category: document.getElementById('category').value,
+        availability: document.getElementById('availability').value,
+        shift: document.getElementById('shift').value,
+        gender: document.getElementById('gender').value,
+        address_region: document.getElementById('region').value,
+        address_city: document.getElementById('city').value,
+      };
+
+      await fetch('/api/caregivers', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+
+      alert('Caregiver registered successfully!');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

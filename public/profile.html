@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Caregiver Profile</title>
+</head>
+<body>
+  <h1>My Profile</h1>
+  <button id="loadProfile">Load Profile</button>
+  <button id="logout">Logout</button>
+
+  <pre id="profile"></pre>
+
+  <script>
+    async function loadProfile() {
+      const res = await fetch('/api/profile');
+      const data = await res.json();
+  
+      if (res.status === 401) {
+        // Not logged in → send user to login page
+        alert('Please log in first.');
+        window.location.href = '/login.html';
+        return;
+      }
+  
+      document.getElementById('profile').textContent = JSON.stringify(data, null, 2);
+    }
+  
+    document.getElementById('loadProfile').addEventListener('click', loadProfile);
+  
+    document.getElementById('logout').addEventListener('click', async () => {
+      const res = await fetch('/api/logout', { method: 'POST' });
+      const data = await res.json();
+      alert(data.message);
+      window.location.href = '/login.html';
+    });
+  
+    // 🔹 Auto-load profile on page load
+    loadProfile();
+  </script>
+  
+</body>
+</html>
