@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Post a Job</title>
+</head>
+<body>
+  <h1>Post a New Caregiver Job</h1>
+  <form id="jobForm">
+    <label>Job Title: <input type="text" name="title" required></label><br><br>
+    <label>Description: <textarea name="description" required></textarea></label><br><br>
+    <label>Location: <input type="text" name="location" required></label><br><br>
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="response"></p>
+
+  <script>
+    document.getElementById('jobForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(e.target);
+      const job = {
+        title: formData.get('title'),
+        description: formData.get('description'),
+        location: formData.get('location')
+      };
+
+      const res = await fetch('/api/jobs', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(job)
+      });
+
+      const data = await res.json();
+      document.getElementById('response').innerText = 
+        data.error ? `Error: ${data.error}` : `Job posted successfully (ID: ${data.id})`;
+    });
+  </script>
+</body>
+</html>

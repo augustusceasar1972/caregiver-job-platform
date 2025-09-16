@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Job Listings</title>
+</head>
+<body>
+  <h1>Available Caregiver Jobs</h1>
+  <ul id="jobList"></ul>
+
+  <script>
+    async function loadJobs() {
+      const res = await fetch('/api/jobs');
+      const jobs = await res.json();
+
+      const list = document.getElementById('jobList');
+      list.innerHTML = '';
+
+      if (jobs.length === 0) {
+        list.innerHTML = '<li>No jobs posted yet.</li>';
+      } else {
+        jobs.forEach(job => {
+          const li = document.createElement('li');
+          li.innerHTML = `<strong>${job.title}</strong> - ${job.location}<br>${job.description}`;
+          list.appendChild(li);
+        });
+      }
+    }
+
+    loadJobs();
+  </script>
+</body>
+</html>
